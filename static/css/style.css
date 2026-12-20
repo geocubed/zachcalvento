@@ -745,6 +745,19 @@ footer a:hover {
 }
 
 @media (max-width: 768px) {
+  .portfolio-single__laurels {
+    row-gap: 0;
+  }
+
+  .portfolio-single__laurel {
+    margin-block: -4px;
+  }
+
+  /* The altff artwork has generous transparent padding above and below. */
+  .portfolio-single__laurel[src$="/altff-2022-best-sci-fi-fantasy.png"] {
+    margin-block: -2.5rem;
+  }
+
   .portfolio-single__accolade-details {
     display: block;
   }
