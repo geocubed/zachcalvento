@@ -4,9 +4,42 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <title>Content Manager | My Portfolio</title>
+    <title>Zach Calvento | Website Editor</title>
 </head>
 <body>
+    <script>window.CMS_MANUAL_INIT = true;</script>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <script>
+        CMS.registerPreviewStyle('/admin/preview.css');
+        CMS.registerPreviewTemplate('portfolio', createClass({
+            render() {
+                const { entry, getAsset } = this.props;
+                const field = name => entry.getIn(['data', name]);
+                const image = (path, alt) => path && h('img', {
+                    src: getAsset(path).toString(), alt
+                });
+                const accolades = field('accolades');
+                const gallery = field('gallery');
+                return h('article', { className: 'film-preview' },
+                    image(field('thumbnail'), 'Film thumbnail'),
+                    h('h1', {}, field('title') || 'Film title'),
+                    h('p', { className: 'film-meta' },
+                        [field('year'), field('contentType'), field('runtime')].filter(Boolean).join(' · ')),
+                    h('p', {}, field('description')),
+                    accolades && accolades.size > 0 && h('section', {},
+                        h('h2', {}, 'Accolades'),
+                        h('ul', {}, accolades.map((item, index) => h('li', { key: index }, item)).toArray())),
+                    field('poster') && h('section', {}, h('h2', {}, 'Poster'), image(field('poster'), 'Film poster')),
+                    gallery && gallery.size > 0 && h('section', {}, h('h2', {}, 'Gallery'),
+                        h('div', { className: 'film-gallery' }, gallery.map((path, index) =>
+                            h('div', { key: index }, image(path, `Gallery image ${index + 1}`))).toArray())));
+            }
+        }));
+        CMS.init({ config: {
+            backend: { base_url: window.location.origin },
+            site_url: window.location.origin,
+            display_url: window.location.origin
+        } });
+    </script>
 </body>
 </html>

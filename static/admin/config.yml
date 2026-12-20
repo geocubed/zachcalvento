@@ -1,6 +1,9 @@
 backend:
-  name: git-gateway # This backend is recommended for Netlify Identity
-  branch: main      # Or 'master', depending on your Git repo's default branch
+  name: github
+  repo: geocubed/zachcalvento
+  branch: main
+  auth_endpoint: oauth/auth
+  auth_scope: public_repo
 
 # These paths are relative to the project root
 media_folder: "static/uploads" # Folder where uploaded images will be stored
@@ -11,7 +14,9 @@ collections:
     label: "Films"
     folder: "content/portfolio"
     create: true
-    slug: "{{year}}-{{slug}}"
+    slug: "{{fields.year}}-{{slug}}"
+    filter: { field: "type", value: "portfolio" }
+    summary: "{{title}} · {{year}} · {{contentType}}"
     identifier_field: "title"
     fields:
       - { label: "Title", name: "title", widget: "string" }
@@ -29,7 +34,7 @@ collections:
       - { label: "Gallery Images", name: "gallery", widget: "list", required: false,
           field: { label: "Image", name: "image", widget: "image" } }
       - { label: "Publish Date", name: "date", widget: "datetime" }
-      - { label: "Draft", name: "draft", widget: "boolean", default: true }
+      - { label: "Hide from website (draft)", name: "draft", widget: "boolean", default: false }
 
   - name: "pages" # Internal name for single pages like "About Me"
     label: "Site Pages" # Display name in the CMS UI
@@ -39,17 +44,19 @@ collections:
         name: "about-page" # Internal identifier for this specific file
         fields:
           - { label: "Title", name: "title", widget: "string" }
+          - { label: "Layout", name: "layout", widget: "hidden", default: "about" }
           - { label: "Profile Image", name: "image", widget: "image", required: false }
           - { label: "Description", name: "body", widget: "markdown" }
-          - { label: "Draft", name: "draft", widget: "boolean", default: true } # Default to draft
+          - { label: "Hide from website (draft)", name: "draft", widget: "boolean", default: false }
       - file: "content/contact.md" # Path to your Contact file
         label: "Contact Page"
         name: "contact-page" # Internal identifier for this specific file
         fields:
           - { label: "Title", name: "title", widget: "string" }
+          - { label: "Layout", name: "layout", widget: "hidden", default: "contact" }
           - { label: "Email", name: "email", widget: "string" }
           - { label: "Instagram", name: "instagram", widget: "string" }
           - { label: "YouTube", name: "youtube", widget: "string" }
           - { label: "LinkedIn", name: "linkedin", widget: "string" }
           - { label: "Body", name: "body", widget: "markdown" }
-          - { label: "Draft", name: "draft", widget: "boolean", default: true } # Default to draft
+          - { label: "Hide from website (draft)", name: "draft", widget: "boolean", default: false }
