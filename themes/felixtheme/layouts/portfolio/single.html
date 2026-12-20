@@ -33,7 +33,13 @@
             <h2 class="portfolio-single__accolades-title">Accolades</h2>
             <ul class="portfolio-single__accolades-list">
                 {{ range .Params.accolades }}
+                {{ $details := findRE `\s+\([^)]*\)$` . }}
+                {{ if $details }}
+                {{ $suffix := index $details 0 }}
+                <li>{{ strings.TrimSuffix $suffix . }} <span class="portfolio-single__accolade-details">{{ strings.TrimSpace $suffix }}</span></li>
+                {{ else }}
                 <li>{{ . }}</li>
+                {{ end }}
                 {{ end }}
             </ul>
         </div>
