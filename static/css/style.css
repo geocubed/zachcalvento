@@ -719,7 +719,8 @@ footer a:hover {
 
 .portfolio-single__laurel {
   display: block;
-  width: min(100%, 280px);
+  width: 220px;
+  max-width: 100%;
   height: auto;
   object-fit: contain;
 }

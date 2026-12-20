@@ -29,4 +29,4 @@ body {
 .film-preview section { margin-top: 32px; }
 .film-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; }
 .film-laurels { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.film-laurels > div { width: min(100%, 280px); }
+.film-laurels > div { width: 220px; max-width: 100%; }
