@@ -17,9 +17,9 @@
         <h1 class="portfolio-single__title">{{ .Title }}</h1>
         
         <div class="portfolio-single__meta">
-            <span>{{ .Params.year }}</span>
-            <span>{{ .Params.contentType }}</span>
-            <span>{{ .Params.runtime }}</span>
+            {{ with .Params.year }}<span>{{ . }}</span>{{ end }}
+            {{ with .Params.contentType }}<span>{{ . }}</span>{{ end }}
+            {{ with .Params.runtime }}<span>{{ . }}</span>{{ end }}
         </div>
 
         {{ if .Params.description }}
@@ -38,7 +38,10 @@
             </ul>
         </div>
         {{ end }}
+    </div>
 
+    {{ if or .Params.poster .Params.gallery }}
+    <div class="portfolio-single__media">
         {{ if .Params.poster }}
         <div class="portfolio-single__poster">
             <h2 class="portfolio-single__poster-title">Poster</h2>
@@ -59,6 +62,7 @@
         </div>
         {{ end }}
     </div>
+    {{ end }}
 
     <!-- Lightbox -->
     <div id="lightbox" class="lightbox" onclick="closeLightbox()">

@@ -1,28 +1,28 @@
 {{ define "main" }}
   <div class="portfolio">
     <h1 class="portfolio__title">Directing Portfolio</h1>
+    {{ $featured := first 1 (where .Pages "File.ContentBaseName" "eq" .Params.featuredFilm) }}
+    {{ if not $featured }}{{ $featured = first 1 .Pages }}{{ end }}
     <div class="portfolio__grid">
-      {{ range .Pages }}
-        <a href="{{ .RelPermalink }}" class="portfolio__item">
+      {{ range union $featured .Pages }}
+        {{ $isFeatured := in $featured . }}
+        <a href="{{ .RelPermalink }}" class="portfolio__item{{ if $isFeatured }} portfolio__item--featured{{ end }}">
           <div class="portfolio__image-container">
             {{ if .Params.thumbnail }}
               <img src="{{ .Params.thumbnail }}" alt="{{ .Title }}" class="portfolio__thumbnail" oncontextmenu="return false" draggable="false">
             {{ end }}
           </div>
           <div class="portfolio__details">
+            {{ if $isFeatured }}<p class="portfolio__featured-label">Featured Film</p>{{ end }}
             <h2 class="portfolio__item-title">{{ .Title }}</h2>
             <div class="portfolio__meta">
-              <span class="portfolio__year">{{ .Params.year }}</span>
-              <span class="portfolio__type">{{ .Params.contentType }}</span>
+              {{ with .Params.year }}<span class="portfolio__year">{{ . }}</span>{{ end }}
+              {{ with .Params.contentType }}<span class="portfolio__type">{{ . }}</span>{{ end }}
             </div>
             <p class="portfolio__description">{{ .Params.description }}</p>
           </div>
         </a>
       {{ end }}
-    </div>
-    <div class="portfolio__cta">
-      <h2 class="portfolio__cta-title">Like what you see?</h2>
-      <a href="/contact" class="btn btn--primary">Get in Touch</a>
     </div>
   </div>
 

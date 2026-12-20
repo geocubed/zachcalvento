@@ -39,6 +39,19 @@ collections:
   - name: "pages" # Internal name for single pages like "About Me"
     label: "Site Pages" # Display name in the CMS UI
     files: # For single files, you list them explicitly
+      - file: "content/portfolio/_index.md"
+        label: "Portfolio Showcase"
+        name: "portfolio-showcase"
+        fields:
+          - { label: "Title", name: "title", widget: "hidden", default: "Films" }
+          - label: "Featured Film"
+            name: "featuredFilm"
+            widget: "relation"
+            collection: "portfolio"
+            search_fields: ["title", "year"]
+            display_fields: ["title", "year"]
+            value_field: "{{slug}}"
+            hint: "Choose the film to showcase at the top of your portfolio."
       - file: "content/about.md" # Path to your About Me file
         label: "About Me Page"
         name: "about-page" # Internal identifier for this specific file
