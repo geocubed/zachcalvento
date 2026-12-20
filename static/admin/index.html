@@ -19,6 +19,7 @@
                     src: getAsset(path).toString(), alt
                 });
                 const accolades = field('accolades');
+                const laurels = field('laurels');
                 const gallery = field('gallery');
                 return h('article', { className: 'film-preview' },
                     image(field('thumbnail'), 'Film thumbnail'),
@@ -26,9 +27,11 @@
                     h('p', { className: 'film-meta' },
                         [field('year'), field('contentType'), field('runtime')].filter(Boolean).join(' · ')),
                     h('p', {}, field('description')),
-                    accolades && accolades.size > 0 && h('section', {},
+                    ((accolades && accolades.size > 0) || (laurels && laurels.size > 0)) && h('section', {},
                         h('h2', {}, 'Accolades'),
-                        h('ul', {}, accolades.map((item, index) => h('li', { key: index }, item)).toArray())),
+                        laurels && laurels.size > 0 && h('div', { className: 'film-laurels' }, laurels.map((item, index) =>
+                            h('div', { key: index }, image(item.get('image'), item.get('alt')))).toArray()),
+                        accolades && accolades.size > 0 && h('ul', {}, accolades.map((item, index) => h('li', { key: index }, item)).toArray())),
                     field('poster') && h('section', {}, h('h2', {}, 'Poster'), image(field('poster'), 'Film poster')),
                     gallery && gallery.size > 0 && h('section', {}, h('h2', {}, 'Gallery'),
                         h('div', { className: 'film-gallery' }, gallery.map((path, index) =>

@@ -8,8 +8,12 @@ description: When Mark films his friend's birthday party, he finds a stranger
   slowly intercept the party. Mark must therefore try to figure out the
   stranger's identity before the stranger completely takes over.
 accolades:
-  - Vancouver Horror Show (Best BC Film and Best Director)
   - Finalist - Shits N Giggles 2025
+laurels:
+  - image: /uploads/vhs-2026-best-bc-film-nominee.png
+    alt: Vancouver Horror Show Film Festival 2026 — Nominee, Best BC Film
+  - image: /uploads/vhs-2026-best-bc-director-nominee.png
+    alt: Vancouver Horror Show Film Festival 2026 — Nominee, Best BC Director
 thumbnail: /uploads/screenshot_2025-09-01_190100.jpg
 poster: /uploads/6244133f7c-poster.jpg
 gallery:

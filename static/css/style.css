@@ -710,6 +710,24 @@ footer a:hover {
     margin: 0;
 }
 
+.portfolio-single__laurels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.portfolio-single__laurel {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  object-fit: contain;
+}
+
+.portfolio-single__laurels + .portfolio-single__accolades-list {
+  margin-top: 1rem;
+}
+
 .portfolio-single__accolades-list li {
     font-size: 1.1rem;
     color: rgba(255, 255, 255, 0.9);
