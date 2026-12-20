@@ -34,7 +34,7 @@
             {{ with .Params.laurels }}
             <div class="portfolio-single__laurels">
                 {{ range . }}
-                <img src="{{ .image }}" alt="{{ .alt }}" class="portfolio-single__laurel" width="220" loading="lazy" oncontextmenu="return false" draggable="false">
+                <img src="{{ .image }}" alt="{{ .alt }}" class="portfolio-single__laurel{{ if .white }} portfolio-single__laurel--white{{ end }}" width="220" loading="lazy" oncontextmenu="return false" draggable="false">
                 {{ end }}
             </div>
             {{ end }}

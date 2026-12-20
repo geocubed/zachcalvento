@@ -35,6 +35,7 @@ collections:
         fields:
           - { label: "Laurel PNG", name: "image", widget: "image" }
           - { label: "Award / nomination description", name: "alt", widget: "string", hint: "Describe the text on the laurel for accessibility." }
+          - { label: "Display in white", name: "white", widget: "boolean", default: false, required: false, hint: "Use for dark laurels with transparent backgrounds." }
       - { label: "YouTube Link", name: "youtube", widget: "string", required: false, 
           hint: "Full YouTube URL (e.g., https://youtu.be/...)" }
       - { label: "Thumbnail Image", name: "thumbnail", widget: "image", required: false }
